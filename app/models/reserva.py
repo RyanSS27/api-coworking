@@ -23,8 +23,8 @@ class Reserva:
         self._id = id
         self._espaco = espaco
         self._membro = membro
-        self._inicio = inicio
-        self._fim = fim
+        self._inicio = inicio.replace(tzinfo=None)
+        self._fim = fim.replace(tzinfo=None)
 
     @property
     def id(self) -> int | None:

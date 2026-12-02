@@ -1,6 +1,6 @@
 """Testes das regras do tema Coworking (um ou mais por regra obrigatória)."""
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -24,6 +24,17 @@ def membro():
 
 def hora(h: int, dia: datetime = AMANHA_9H) -> datetime:
     return dia.replace(hour=h, minute=0)
+
+def test_reserva_com_fuso_horario_e_aceita_sem_erro(controllers):
+    espacos, membros, reservas = controllers
+    mesa = espacos.criar("mesa", "Mesa 1", 1)
+    m = membros.criar("Mariana Maia", "mariana@email.com")
+
+    inicio_utc = datetime(2026, 12, 10, 9, 0, tzinfo=timezone.utc)
+    fim_utc = datetime(2026, 12, 10, 11, 0, tzinfo=timezone.utc)
+    reserva = reservas.criar(mesa.id, m.id, inicio_utc, fim_utc, agora=AGORA)
+
+    assert reserva.valor_total() == 30.0
 
 
 # ---------------------------------------------------------------- classe abstrata

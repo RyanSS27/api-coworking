@@ -82,6 +82,10 @@ class Espaco(ABC):
 
     def validar_reserva(self, inicio: datetime, fim: datetime, agora: datetime) -> None:
         """Regras comuns a qualquer espaço + a regra do tipo."""
+        inicio = inicio.replace(tzinfo=None)
+        fim = fim.replace(tzinfo=None)
+        agora = agora.replace(tzinfo=None)
+
         if fim <= inicio:
             raise DadoInvalidoError("O fim da reserva deve ser depois do início.")
         if inicio < agora:
