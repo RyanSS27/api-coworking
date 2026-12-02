@@ -98,7 +98,7 @@ Abaixo está o diagrama UML representando a classe abstrata `Espaco` e suas espe
 
 ## ⚙️ Regras de Negócio e Tratamento de Erros
 
-* **Polimorfismo e Herança:** Cada tipo de espaço (`Mesa`, `SalaReuniao`, `Auditorio`) herda da classe abstrata `Espaco` e implementa seu próprio cálculo de valor por hora.
+* **Polimorfismo e Herança:** Cada modalidade de espaço (`Mesa`, `SalaReuniao`, `Auditorio`) herda da classe abstrata `Espaco` e implementa seu próprio cálculo de valor por hora.
 * **Restrições de Reserva:**
   * Salas de reunião só podem ser reservadas por períodos de **1 a 4 horas**.
   * Auditórios exigem reserva com no mínimo **48 horas de antecedência**.
