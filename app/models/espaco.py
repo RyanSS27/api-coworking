@@ -24,6 +24,7 @@ class Espaco(ABC):
         self.nome = nome              # passa pelo setter (valida)
         self.capacidade = capacidade  # passa pelo setter (valida)
 
+
     # ------------------------------------------------------------------
     # Encapsulamento: atributos protegidos com @property e setter que valida
     # ------------------------------------------------------------------

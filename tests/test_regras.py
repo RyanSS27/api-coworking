@@ -37,7 +37,7 @@ def test_reserva_com_fuso_horario_e_aceita_sem_erro(controllers):
     assert reserva.valor_total() == 30.0
 
 
-# ---------------------------------------------------------------- classe abstrata
+# ---------------------------------------------------------------- classe abstrata - Garante que a classe abstrata de espaço não pode ser instanciada diretamente
 def test_espaco_abstrato_nao_pode_ser_instanciado():
     with pytest.raises(TypeError):
         Espaco("Qualquer", 1)

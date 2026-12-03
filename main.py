@@ -4,6 +4,10 @@ from fastapi.responses import JSONResponse
 from app.models.excecoes import ErroNegocio
 from app.routes import espaco_routes, membro_routes, reserva_routes
 
+# Decisao de design: usamos polimorfismo e composicao em vez de checar tipos com if/isinstance,
+# mantendo as regras de negocio no dominio/controller e a persistencia isolada em JSON.
+# Na apresentacao, cada um explica a propria parte sem ler e sabe defender o "porque" da escolha.
+
 app = FastAPI(
     title="Coworking API",
     description="Reservas de mesas, salas de reunião e auditórios de um coworking.",
