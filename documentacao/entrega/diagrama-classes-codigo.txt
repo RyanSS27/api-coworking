@@ -1,0 +1,163 @@
+classDiagram
+    direction TB
+
+    class Espaco {
+        <<abstract>>
+        +TIPO : str$
+        +CAPACIDADE_MAXIMA : int$
+        #_id : int
+        #_nome : str
+        #_capacidade : int
+        +tipo : str
+        +preco_por_hora()* float
+        +validar_regra_do_tipo(inicio, fim, agora)* None
+        +calcular_valor(horas) float
+        +validar_reserva(inicio, fim, agora) None
+        +pertence_ao_tipo(tipo) bool
+        +para_dict() dict
+    }
+
+    class Mesa {
+        +TIPO = "mesa"$
+        +PRECO_HORA = 15.0$
+        +CAPACIDADE_MAXIMA = 1$
+        +MINIMO_HORAS = 1$
+        +preco_por_hora() float
+        +validar_regra_do_tipo(inicio, fim, agora) None
+    }
+
+    class SalaReuniao {
+        +TIPO = "sala_reuniao"$
+        +PRECO_HORA = 50.0$
+        +CAPACIDADE_MAXIMA = 12$
+        +MINIMO_HORAS = 1$
+        +MAXIMO_HORAS = 4$
+        +preco_por_hora() float
+        +validar_regra_do_tipo(inicio, fim, agora) None
+    }
+
+    class Auditorio {
+        +TIPO = "auditorio"$
+        +PRECO_HORA = 200.0$
+        +TAXA_PREPARACAO = 150.0$
+        +CAPACIDADE_MAXIMA = 150$
+        +ANTECEDENCIA_HORAS = 48$
+        +preco_por_hora() float
+        +validar_regra_do_tipo(inicio, fim, agora) None
+        +calcular_valor(horas) float
+    }
+
+    class Membro {
+        #_id : int
+        #_nome : str
+        #_email : str
+        +para_dict() dict
+        +de_dict(dados)$ Membro
+    }
+
+    class Reserva {
+        #_id : int
+        #_espaco : Espaco
+        #_membro : Membro
+        #_inicio : datetime
+        #_fim : datetime
+        +duracao_horas() float
+        +valor_total() float
+        +conflita_com(outra) bool
+        +acontece_em(dia) bool
+        +validar(agora, reservas_existentes) None
+        +para_dict() dict
+        +para_resposta() dict
+    }
+
+    class Repositorio {
+        <<abstract>>
+        +listar()* list~dict~
+        +buscar_por_id(id)* dict
+        +adicionar(dados)* dict
+        +atualizar(id, dados)* dict
+        +remover(id)* bool
+    }
+
+    class RepositorioJson {
+        #_caminho : Path
+        +listar() list~dict~
+        +buscar_por_id(id) dict
+        +adicionar(dados) dict
+        +atualizar(id, dados) dict
+        +remover(id) bool
+        #_ler() list~dict~
+        #_gravar(registros) None
+        #_proximo_id(registros) int
+    }
+
+    class EspacoController {
+        #_repo : Repositorio
+        #_repo_reservas : Repositorio
+        +listar(tipo) list~Espaco~
+        +buscar(id) Espaco
+        +criar(tipo, nome, capacidade) Espaco
+        +atualizar(id, nome, capacidade) Espaco
+        +remover(id) None
+        #_garantir_nome_unico(nome, ignorar_id) None
+    }
+
+    class MembroController {
+        #_repo : Repositorio
+        +listar() list~Membro~
+        +buscar(id) Membro
+        +criar(nome, email) Membro
+    }
+
+    class ReservaController {
+        #_repo : Repositorio
+        #_espacos : EspacoController
+        #_membros : MembroController
+        +listar(dia, espaco_id) list~Reserva~
+        +criar(espaco_id, membro_id, inicio, fim, agora) Reserva
+        +faturamento_do_dia(dia) dict
+        #_montar(dados) Reserva
+    }
+
+    class Exception
+
+    class ErroNegocio {
+        +status_code = 400$
+        +mensagem : str
+    }
+
+    class NaoEncontradoError {
+        +status_code = 404$
+    }
+
+    class ConflitoError {
+        +status_code = 409$
+    }
+
+    class DadoInvalidoError {
+        +status_code = 422$
+    }
+
+    Espaco <|-- Mesa
+    Espaco <|-- SalaReuniao
+    Espaco <|-- Auditorio
+
+    Reserva "0..*" *-- "1" Espaco : ocupa
+    Reserva "0..*" *-- "1" Membro : feita por
+
+    Repositorio <|-- RepositorioJson
+
+    EspacoController --> "2" Repositorio : usa
+    MembroController --> "1" Repositorio : usa
+    ReservaController --> "1" Repositorio : usa
+    ReservaController --> EspacoController : usa
+    ReservaController --> MembroController : usa
+
+    EspacoController ..> Espaco : cria
+    MembroController ..> Membro : cria
+    ReservaController ..> Reserva : cria
+
+    Exception <|-- ErroNegocio
+    ErroNegocio <|-- NaoEncontradoError
+    ErroNegocio <|-- ConflitoError
+    ErroNegocio <|-- DadoInvalidoError
