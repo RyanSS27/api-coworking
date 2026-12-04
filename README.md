@@ -84,7 +84,7 @@ pytest
 
 **Saída dos testes:**
 
-![Saída do Pytest](./documentacao/saida-pytest.png)
+![Saída do Pytest](./documentacao/entrega/saida-pytest.png)
 
 ---
 
@@ -92,7 +92,7 @@ pytest
 
 Abaixo está o diagrama UML representando a classe abstrata `Espaco` e suas especializações (`Mesa`, `SalaReuniao` e `Auditorio`), além da composição realizada pela classe `Reserva` ao associar `Espaco` e `Membro`.
 
-![Diagrama de Classes](./documentacao/diagrama-classes.png)
+![Diagrama de Classes](./documentacao/entrega/diagrama-classes.jpeg)
 
 ---
 
